@@ -62,6 +62,12 @@ const s: Record<string, React.CSSProperties> = {
     justifyContent: 'center',
     overflow: 'hidden',
   },
+  avatarImg: {
+    width: '100%',
+    height: '100%',
+    objectFit: 'cover',
+    display: 'block',
+  },
   textCol: {
     flex: 1,
     minWidth: 0,
@@ -234,6 +240,14 @@ export function Hero() {
           >
             <div className="glow-pulse" style={s.avatarBorder} />
             <div style={s.avatarInner}>
+              {profile.avatar ? (
+                <img
+                  src={`${import.meta.env.BASE_URL}${profile.avatar}`}
+                  alt={profile.name}
+                  style={s.avatarImg}
+                  loading="eager"
+                />
+              ) : (
               <svg
                 width={isMobile ? 60 : 76}
                 height={isMobile ? 60 : 76}
@@ -257,6 +271,7 @@ export function Hero() {
                 </circle>
                 <path d="M50 46v8M44 50h12" stroke="var(--accent-neutral)" strokeWidth="1.2" opacity="0.3" />
               </svg>
+              )}
             </div>
           </div>
         </div>
