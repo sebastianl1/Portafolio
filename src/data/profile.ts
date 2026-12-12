@@ -4,16 +4,16 @@ import type { Profile } from '../types/portfolio'
 const profileData: Record<Language, Profile> = {
   en: {
     name: 'Juan Sebastián Laguna Beleño',
-    title: 'Chemical Process Technologist',
+    title: 'Chemical Engineer · Process Technologist',
     tagline: 'Software · Cybersecurity · Industry · Electronics · Solar',
     formation: [
       {
         id: 'ingenieria-quimica',
-        title: 'Chemical Engineering Student (6th Semester)',
-        institution: 'Universidad Nacional de Colombia',
-        duration: '6th semester',
+        title: 'Chemical Engineering',
+        institution: 'Universidad de América',
+        duration: 'Graduated',
         description:
-          'Currently pursuing a bachelor\'s degree in Chemical Engineering at the Universidad Nacional de Colombia — the most prestigious higher education institution in the country. The program provides a strong foundation in transport phenomena, thermodynamics, reaction engineering, process control, and plant design, with a focus on industrial application and scientific research.',
+          'Chemical Engineer graduated from Universidad de América, with a strong foundation in transport phenomena, thermodynamics, reaction engineering, process control, and plant design, with a focus on industrial application and scientific research.',
         competencies: [
           'Apply principles of mass and energy balances to chemical processes',
           'Understand thermodynamics and kinetics of chemical reactions',
@@ -99,11 +99,12 @@ const profileData: Record<Language, Profile> = {
         type: 'independent',
       },
     ],
-    bio: 'Chemical Engineering student at Universidad Nacional de Colombia and Chemical Process Technologist with complementary training in electronics, solar photovoltaic energy, and software development. My profile integrates academic engineering fundamentals with technical-industrial experience in full-stack programming, cybersecurity, and Linux systems administration. Passionate about automation, process control, and information security, I constantly seek to learn and apply new technologies to solve real-world problems. I have an advanced English level that allows me to read technical documentation, understand international regulations, and communicate in multicultural environments.',
+    bio: 'Chemical Engineer graduated from Universidad de América and Chemical Process Technologist with complementary training in electronics, solar photovoltaic energy, and software development. My profile integrates academic engineering fundamentals with technical-industrial experience in full-stack programming, cybersecurity, and Linux systems administration. Passionate about automation, process control, and information security, I constantly seek to learn and apply new technologies to solve real-world problems. I have an advanced English level that allows me to read technical documentation, understand international regulations, and communicate in multicultural environments.',
     avatar: 'avatar.jpg',
     social: {
       github: 'https://github.com/sebastianl1',
-      linkedin: 'https://www.linkedin.com/in/juan-sebastian-laguna-beleño-925345160?utm_source=share_via&utm_content=profile&utm_medium=member_android',
+      linkedin:
+        'https://www.linkedin.com/in/juan-sebastian-laguna-beleño-925345160?utm_source=share_via&utm_content=profile&utm_medium=member_android',
       whatsapp: '573106197255',
       telegram: '573106197255',
       email: 'sebasbele11@gmail.com',
@@ -111,16 +112,16 @@ const profileData: Record<Language, Profile> = {
   },
   es: {
     name: 'Juan Sebastián Laguna Beleño',
-    title: 'Tecnólogo en Procesos de la Industria Química',
+    title: 'Ingeniero Químico · Tecnólogo en Procesos de la Industria Química',
     tagline: 'Software · Ciberseguridad · Industria · Electrónica · Solar',
     formation: [
       {
         id: 'ingenieria-quimica',
-        title: 'Estudiante de Ingeniería Química (6to Semestre)',
-        institution: 'Universidad Nacional de Colombia',
-        duration: '6to semestre',
+        title: 'Ingeniería Química',
+        institution: 'Universidad de América',
+        duration: 'Graduado',
         description:
-          'Actualmente cursando Ingeniería Química en la Universidad Nacional de Colombia — la institución de educación superior más prestigiosa del país. El programa proporciona una base sólida en fenómenos de transporte, termodinámica, ingeniería de reacciones, control de procesos y diseño de plantas, con enfoque en aplicación industrial e investigación científica.',
+          'Ingeniero Químico egresado de la Universidad de América, con una base sólida en fenómenos de transporte, termodinámica, ingeniería de reacciones, control de procesos y diseño de plantas, con enfoque en aplicación industrial e investigación científica.',
         competencies: [
           'Aplicar principios de balances de masa y energía a procesos químicos',
           'Comprender termodinámica y cinética de reacciones químicas',
@@ -171,8 +172,7 @@ const profileData: Record<Language, Profile> = {
       },
       {
         id: 'solar',
-        title:
-          'Técnico en Mantenimiento e Instalación de Sistemas Eléctricos con Energía Solar Fotovoltaica',
+        title: 'Técnico en Mantenimiento e Instalación de Sistemas Eléctricos con Energía Solar Fotovoltaica',
         institution: 'Politécnico Industrial Nueva Colombia',
         duration: '6 meses',
         description:
@@ -207,11 +207,12 @@ const profileData: Record<Language, Profile> = {
         type: 'independent',
       },
     ],
-    bio: 'Estudiante de Ingeniería Química en la Universidad Nacional de Colombia y Tecnólogo en Procesos de la Industria Química con formación complementaria en electrónica, energía solar fotovoltaica y desarrollo de software. Mi perfil integra fundamentos académicos de ingeniería con experiencia técnico-industrial en programación full-stack, ciberseguridad y administración de sistemas Linux. Apasionado por la automatización, el control de procesos y la seguridad informática, busco constantemente aprender y aplicar nuevas tecnologías para resolver problemas del mundo real. Cuento con nivel de inglés avanzado que me permite leer documentación técnica, comprender normativas internacionales y comunicarme en entornos multiculturales.',
+    bio: 'Ingeniero Químico egresado de la Universidad de América y Tecnólogo en Procesos de la Industria Química con formación complementaria en electrónica, energía solar fotovoltaica y desarrollo de software. Mi perfil integra fundamentos académicos de ingeniería con experiencia técnico-industrial en programación full-stack, ciberseguridad y administración de sistemas Linux. Apasionado por la automatización, el control de procesos y la seguridad informática, busco constantemente aprender y aplicar nuevas tecnologías para resolver problemas del mundo real. Cuento con nivel de inglés avanzado que me permite leer documentación técnica, comprender normativas internacionales y comunicarme en entornos multiculturales.',
     avatar: 'avatar.jpg',
     social: {
       github: 'https://github.com/sebastianl1',
-      linkedin: 'https://www.linkedin.com/in/juan-sebastian-laguna-beleño-925345160?utm_source=share_via&utm_content=profile&utm_medium=member_android',
+      linkedin:
+        'https://www.linkedin.com/in/juan-sebastian-laguna-beleño-925345160?utm_source=share_via&utm_content=profile&utm_medium=member_android',
       whatsapp: '573106197255',
       telegram: '573106197255',
       email: 'sebasbele11@gmail.com',

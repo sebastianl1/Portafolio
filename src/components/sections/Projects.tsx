@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useLanguage } from '../../contexts/LanguageContext'
 import { t } from '../../i18n/translations'
 import { getProjects } from '../../data/projects'
@@ -8,6 +8,16 @@ import { ProjectCard } from './ProjectCard'
 import { ProjectModal } from './ProjectModal'
 import { WorkInProgress } from '../ui/WorkInProgress'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
+
+// Orden aleatorio una sola vez por carga de página (Fisher-Yates a nivel de módulo).
+const PROJECT_ORDER: string[] = (() => {
+  const ids = getProjects('en').map((p) => p.id)
+  for (let i = ids.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[ids[i], ids[j]] = [ids[j], ids[i]]
+  }
+  return ids
+})()
 
 const s: Record<string, React.CSSProperties> = {
   empty: {
@@ -109,14 +119,9 @@ const s: Record<string, React.CSSProperties> = {
 export function Projects() {
   const { language } = useLanguage()
   const rawProjects = getProjects(language)
-  // Aleatorizar en cada entrada (por sesión) — Fisher-Yates
   const projects = useMemo(() => {
-    const arr = [...rawProjects]
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1))
-      ;[arr[i], arr[j]] = [arr[j], arr[i]]
-    }
-    return arr
+    const byId = new Map(rawProjects.map((p) => [p.id, p] as const))
+    return PROJECT_ORDER.map((id) => byId.get(id)).filter((p): p is Project => Boolean(p))
   }, [rawProjects])
   const [preview, setPreview] = useState<Project | null>(null)
   const isMobile = useMediaQuery('(max-width: 640px)')
@@ -126,16 +131,13 @@ export function Projects() {
   const touchStartX = useRef<number | null>(null)
   const sectionRef = useRef<HTMLElement>(null)
 
-  // Reset page if out of bounds when pageSize changes or language changes
-  useEffect(() => {
-    if (page >= totalPages) setPage(0)
-  }, [page, totalPages, language])
-
-  const paginated = projects.slice(page * pageSize, (page + 1) * pageSize)
+  // Página derivada: se mantiene dentro de rango aunque cambie pageSize o idioma.
+  const safePage = page % totalPages
+  const paginated = projects.slice(safePage * pageSize, (safePage + 1) * pageSize)
   const showNav = projects.length > pageSize
 
-  const next = () => setPage((p) => (p + 1) % totalPages)
-  const prev = () => setPage((p) => (p - 1 + totalPages) % totalPages)
+  const next = useCallback(() => setPage((p) => (p + 1) % totalPages), [totalPages])
+  const prev = useCallback(() => setPage((p) => (p - 1 + totalPages) % totalPages), [totalPages])
 
   // Keyboard navigation when section is focused or preview closed
   useEffect(() => {
@@ -163,7 +165,7 @@ export function Projects() {
       if (el) el.removeEventListener('keydown', handler)
       window.removeEventListener('keydown', handler)
     }
-  }, [showNav, preview, totalPages])
+  }, [showNav, preview, totalPages, next, prev])
 
   const onTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX
@@ -195,7 +197,7 @@ export function Projects() {
           <>
             <div style={isMobile ? s.wrapperMobile : s.wrapper}>
               <div
-                key={`${language}-${page}`}
+                key={`${language}-${safePage}`}
                 style={{
                   ...s.viewport,
                   ...gridStyle,
@@ -204,12 +206,7 @@ export function Projects() {
                 }}
               >
                 {paginated.map((project, i) => (
-                  <ProjectCard
-                    key={project.id}
-                    project={project}
-                    onPreview={setPreview}
-                    index={i}
-                  />
+                  <ProjectCard key={project.id} project={project} onPreview={setPreview} index={i} />
                 ))}
               </div>
 
@@ -236,7 +233,16 @@ export function Projects() {
                       e.currentTarget.style.boxShadow = '0 4px 16px rgba(0,0,0,0.25)'
                     }}
                   >
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
                       <polyline points="15 18 9 12 15 6" />
                     </svg>
                   </button>
@@ -261,7 +267,16 @@ export function Projects() {
                       e.currentTarget.style.boxShadow = '0 4px 16px rgba(0,0,0,0.25)'
                     }}
                   >
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
                       <polyline points="9 18 15 12 9 6" />
                     </svg>
                   </button>
@@ -276,21 +291,19 @@ export function Projects() {
                     key={i}
                     type="button"
                     role="tab"
-                    aria-selected={i === page}
+                    aria-selected={i === safePage}
                     aria-label={`${t('projects.pagina', language)} ${i + 1} ${t('projects.de', language)} ${totalPages}`}
                     onClick={() => setPage(i)}
-                    style={i === page ? { ...s.dot, ...s.dotActive } : s.dot}
+                    style={i === safePage ? { ...s.dot, ...s.dotActive } : s.dot}
                   />
                 ))}
                 <span style={s.counter}>
-                  {page + 1} / {totalPages}
+                  {safePage + 1} / {totalPages}
                 </span>
               </div>
             )}
 
-            {preview && (
-              <ProjectModal project={preview} onClose={() => setPreview(null)} />
-            )}
+            {preview && <ProjectModal project={preview} onClose={() => setPreview(null)} />}
           </>
         ) : null}
       </div>
@@ -308,10 +321,7 @@ export function Projects() {
         }
       `}</style>
 
-      <WorkInProgress
-        title={t('wip.projects-title', language)}
-        description={t('wip.projects-desc', language)}
-      />
+      <WorkInProgress title={t('wip.projects-title', language)} description={t('wip.projects-desc', language)} />
     </Section>
   )
 }

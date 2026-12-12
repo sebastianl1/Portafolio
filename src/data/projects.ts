@@ -47,7 +47,7 @@ const projectsData: Record<Language, Project[]> = {
       id: 'antigravity',
       title: 'Antigravity CLI for Termux',
       description:
-        'Native installer for Google\'s Antigravity CLI (agy) — a terminal AI coding agent — running directly on Android. No proot, no VMs, with multi-source download and SHA256 verification.',
+        "Native installer for Google's Antigravity CLI (agy) — a terminal AI coding agent — running directly on Android. No proot, no VMs, with multi-source download and SHA256 verification.",
       tags: ['Termux', 'Android', 'AI', 'Bash', 'CLI'],
       iframeUrl: 'https://sebastianl1.github.io/antigravity-termux/',
       githubUrl: 'https://github.com/sebastianl1/antigravity-termux',
@@ -57,7 +57,7 @@ const projectsData: Record<Language, Project[]> = {
       id: 'opencode-termux',
       title: 'OpenCode for Termux',
       description:
-        'Native installer for OpenCode CLI on Android ARM64. Official glibc binary launched through Termux\'s glibc layer with a native C launcher. Multi-source download (vendor, mirror, npm, termuxvoid).',
+        "Native installer for OpenCode CLI on Android ARM64. Official glibc binary launched through Termux's glibc layer with a native C launcher. Multi-source download (vendor, mirror, npm, termuxvoid).",
       tags: ['Termux', 'Android', 'AI', 'CLI', 'C', 'Bash'],
       iframeUrl: 'https://sebastianl1.github.io/opencode-termux/',
       githubUrl: 'https://github.com/sebastianl1/opencode-termux',
@@ -67,7 +67,7 @@ const projectsData: Record<Language, Project[]> = {
       id: 'claude-code-termux',
       title: 'Claude Code for Termux',
       description:
-        'Native installer for Anthropic\'s Claude Code on Android ARM64. Official binary run through Termux\'s glibc layer with a native launcher. SHA256-verified downloads with npm + mirror fallback.',
+        "Native installer for Anthropic's Claude Code on Android ARM64. Official binary run through Termux's glibc layer with a native launcher. SHA256-verified downloads with npm + mirror fallback.",
       tags: ['Termux', 'Android', 'AI', 'Claude', 'C', 'Bash'],
       iframeUrl: 'https://sebastianl1.github.io/claude-code-termux/',
       githubUrl: 'https://github.com/sebastianl1/claude-code-termux',
@@ -77,11 +77,51 @@ const projectsData: Record<Language, Project[]> = {
       id: 'freebuff-termux',
       title: 'Freebuff for Termux',
       description:
-        'Native installer for Freebuff (Codebuff) on Android ARM64. Official glibc binary launched through Termux\'s glibc layer with a native C launcher. Multi-source download and cache support.',
+        "Native installer for Freebuff (Codebuff) on Android ARM64. Official glibc binary launched through Termux's glibc layer with a native C launcher. Multi-source download and cache support.",
       tags: ['Termux', 'Android', 'AI', 'Freebuff', 'C', 'Bash'],
       iframeUrl: 'https://sebastianl1.github.io/freebuff-termux/',
       githubUrl: 'https://github.com/sebastianl1/freebuff-termux',
       thumbnail: 'projects/freebuff.jpg',
+    },
+    {
+      id: 'aura-lab',
+      title: 'Aura Lab',
+      description:
+        'Interactive virtual laboratory for the Fibonacci sequence and the golden ratio φ. 3D golden spinner, sunflower phyllotaxis, Binet formula, Zeckendorf theorem and live visualizations as a lightweight PWA.',
+      tags: ['Mathematics', 'Fibonacci', 'Golden Ratio', 'Three.js', 'TypeScript', 'PWA'],
+      iframeUrl: 'https://sebastianl1.github.io/aura_lab/',
+      githubUrl: 'https://github.com/sebastianl1/aura_lab',
+      thumbnail: 'projects/aura.jpg',
+    },
+    {
+      id: 'phistack',
+      title: 'PhiStack',
+      description:
+        'Curated Termux lab for Android: 72 cybersecurity and development tools with interactive menus, a declarative catalog and obsolescence analysis. Bilingual ES/EN.',
+      tags: ['Termux', 'Android', 'Cybersecurity', 'Python', 'Bash', 'OSINT'],
+      iframeUrl: 'https://sebastianl1.github.io/phistack/',
+      githubUrl: 'https://github.com/sebastianl1/phistack',
+      thumbnail: 'projects/phistack.jpg',
+    },
+    {
+      id: 'polymarket-edge-lab',
+      title: 'Polymarket Edge Lab',
+      description:
+        'Validation and execution lab for edge on 15-minute Bitcoin Up/Down prediction markets on Polymarket. Strict TypeScript pipeline, honest backtesting, model calibration, paper trading and Telegram/webhook signals.',
+      tags: ['Polymarket', 'TypeScript', 'Backtesting', 'CLI', 'Telegram', 'Data Science'],
+      iframeUrl: 'https://sebastianl1.github.io/Polymarket_bot/',
+      githubUrl: 'https://github.com/sebastianl1/Polymarket_bot',
+      thumbnail: 'projects/polymarket.jpg',
+    },
+    {
+      id: 'souphra',
+      title: 'Souphra',
+      description:
+        'Music without interruptions: live Colombian radio, local library and continuous playback on Android. Free, no ads, no charges, with smooth transitions and synchronized lyrics.',
+      tags: ['Android', 'Music', 'App', 'Radio', 'Streaming'],
+      iframeUrl: 'https://sebastianl1.github.io/souphra-releases/',
+      githubUrl: 'https://github.com/sebastianl1/souphra-releases',
+      thumbnail: 'projects/souphra.jpg',
     },
   ],
   es: [
@@ -164,6 +204,46 @@ const projectsData: Record<Language, Project[]> = {
       iframeUrl: 'https://sebastianl1.github.io/freebuff-termux/',
       githubUrl: 'https://github.com/sebastianl1/freebuff-termux',
       thumbnail: 'projects/freebuff.jpg',
+    },
+    {
+      id: 'aura-lab',
+      title: 'Aura Lab',
+      description:
+        'Laboratorio virtual interactivo de la sucesión de Fibonacci y el número áureo φ. Girador áureo 3D, filotaxis del girasol, fórmula de Binet, teorema de Zeckendorf y visualizaciones en vivo como PWA ligera.',
+      tags: ['Matemáticas', 'Fibonacci', 'Razón Áurea', 'Three.js', 'TypeScript', 'PWA'],
+      iframeUrl: 'https://sebastianl1.github.io/aura_lab/',
+      githubUrl: 'https://github.com/sebastianl1/aura_lab',
+      thumbnail: 'projects/aura.jpg',
+    },
+    {
+      id: 'phistack',
+      title: 'PhiStack',
+      description:
+        'Laboratorio Termux curado para Android: 72 herramientas de ciberseguridad y desarrollo con menús interactivos, catálogo declarativo y análisis de obsolescencia. Bilingüe ES/EN.',
+      tags: ['Termux', 'Android', 'Ciberseguridad', 'Python', 'Bash', 'OSINT'],
+      iframeUrl: 'https://sebastianl1.github.io/phistack/',
+      githubUrl: 'https://github.com/sebastianl1/phistack',
+      thumbnail: 'projects/phistack.jpg',
+    },
+    {
+      id: 'polymarket-edge-lab',
+      title: 'Polymarket Edge Lab',
+      description:
+        'Laboratorio de validación y ejecución de edge en mercados de predicción Bitcoin Up/Down de 15 minutos en Polymarket. Pipeline en TypeScript estricto, backtesting honesto, calibración del modelo, paper trading y señales por Telegram/webhook.',
+      tags: ['Polymarket', 'TypeScript', 'Backtesting', 'CLI', 'Telegram', 'Ciencia de Datos'],
+      iframeUrl: 'https://sebastianl1.github.io/Polymarket_bot/',
+      githubUrl: 'https://github.com/sebastianl1/Polymarket_bot',
+      thumbnail: 'projects/polymarket.jpg',
+    },
+    {
+      id: 'souphra',
+      title: 'Souphra',
+      description:
+        'Música sin interrupciones: radio colombiana en vivo, biblioteca local y reproducción continua en Android. Gratis, sin anuncios ni cobros, con transiciones suaves y letras sincronizadas.',
+      tags: ['Android', 'Música', 'App', 'Radio', 'Streaming'],
+      iframeUrl: 'https://sebastianl1.github.io/souphra-releases/',
+      githubUrl: 'https://github.com/sebastianl1/souphra-releases',
+      thumbnail: 'projects/souphra.jpg',
     },
   ],
 }

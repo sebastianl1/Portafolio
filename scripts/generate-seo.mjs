@@ -102,7 +102,7 @@ const projectLines = projects
   .join('\n')
 const llms = `# Sebastián Laguna — Portafolio
 
-> Tecnólogo en Procesos de la Industria Química, estudiante de Ingeniería Química, desarrollador full-stack, ciberseguridad y sistemas. Creo software, automatización, IA local y soluciones para Android/Termux.
+> Ingeniero Químico de la Universidad de América, Tecnólogo en Procesos de la Industria Química, desarrollador full-stack, ciberseguridad y sistemas. Creo software, automatización, IA local y soluciones para Android/Termux.
 
 ## Perfil
 

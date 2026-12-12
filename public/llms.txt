@@ -1,6 +1,6 @@
 # Sebastián Laguna — Portafolio
 
-> Tecnólogo en Procesos de la Industria Química, estudiante de Ingeniería Química, desarrollador full-stack, ciberseguridad y sistemas. Creo software, automatización, IA local y soluciones para Android/Termux.
+> Ingeniero Químico de la Universidad de América, Tecnólogo en Procesos de la Industria Química, desarrollador full-stack, ciberseguridad y sistemas. Creo software, automatización, IA local y soluciones para Android/Termux.
 
 ## Perfil
 
@@ -18,6 +18,10 @@
 - **OpenCode para Termux**: https://sebastianl1.github.io/opencode-termux/
 - **Claude Code para Termux**: https://sebastianl1.github.io/claude-code-termux/
 - **Freebuff para Termux**: https://sebastianl1.github.io/freebuff-termux/
+- **Aura Lab**: https://sebastianl1.github.io/aura_lab/
+- **PhiStack**: https://sebastianl1.github.io/phistack/
+- **Polymarket Edge Lab**: https://sebastianl1.github.io/Polymarket_bot/
+- **Souphra**: https://sebastianl1.github.io/souphra-releases/
 
 ## Contacto
 

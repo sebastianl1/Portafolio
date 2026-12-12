@@ -4,9 +4,9 @@
   <img src="public/og-image.png" alt="Sebastián Laguna | Portafolio" width="600">
 </p>
 
-Portafolio personal de **Juan Sebastián Laguna Beleño** — Tecnólogo en Procesos
-de la Industria Química, estudiante de Ingeniería Química, desarrollador
-full-stack, ciberseguridad y sistemas.
+Portafolio personal de **Juan Sebastián Laguna Beleño** — Ingeniero Químico de la
+Universidad de América, Tecnólogo en Procesos de la Industria Química,
+desarrollador full-stack, ciberseguridad y sistemas.
 
 > **Sitio en vivo:** <https://sebastianl1.github.io/Portafolio/>
 
@@ -24,8 +24,8 @@ full-stack, ciberseguridad y sistemas.
 | Capa        | Tecnología          |
 | ----------- | ------------------- |
 | Framework   | React 19            |
-| Lenguaje    | TypeScript 5.7      |
-| Bundler     | Vite 6              |
+| Lenguaje    | TypeScript 5.9      |
+| Bundler     | Vite 8              |
 | Estilos     | CSS vanilla + variables |
 | i18n        | Español / English (toggle) |
 | Despliegue  | GitHub Pages (GitHub Actions) |
@@ -78,6 +78,10 @@ portfolio/
 - **Antigravity CLI para Termux** — Instalador nativo del agente de IA de Google.
 - **OpenCode para Termux** — Instalador nativo de la terminal de IA OpenCode.
 - **Claude Code para Termux** — Instalador nativo de la terminal de IA de Anthropic.
+- **Aura Lab** — Laboratorio interactivo de Fibonacci y el número áureo φ (Three.js + PWA).
+- **PhiStack** — Laboratorio Termux con 72 herramientas de ciberseguridad y desarrollo.
+- **Polymarket Edge Lab** — Validación y backtesting de edge en mercados de predicción Bitcoin.
+- **Souphra** — App Android de música: radio colombiana en vivo y reproducción continua.
 - **SCADA SPy** · **Proccesф (P&ID/HMI)** · **FractaLab** — Automatización industrial, caos y matemáticas.
 
 > Nota: algunos proyectos se despliegan en GitHub Pages y otros en Cloudflare Pages

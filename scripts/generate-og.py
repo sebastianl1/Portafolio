@@ -108,8 +108,8 @@ d.text(((W - nw) / 2, 210), name, font=nf, fill=WHITE)
 # Divider acento
 d.rounded_rectangle([(W - 220) / 2, 322, (W + 220) / 2, 326], radius=2, fill=(0, 245, 212, 200))
 
-sub = "Tecnólogo en Procesos de la Industria Química"
-sub2 = "Ingeniero Químico · Desarrollador Full-Stack · IA · Energía Solar"
+sub = "Ingeniero Químico · Universidad de América"
+sub2 = "Desarrollador Full-Stack · Ciberseguridad · IA · Energía Solar"
 sw = F_SANS.getbbox(sub)[2] - F_SANS.getbbox(sub)[0]
 d.text(((W - sw) / 2, 352), sub, font=F_SANS, fill=SILVER)
 sw2 = F_SANS_S.getbbox(sub2)[2] - F_SANS_S.getbbox(sub2)[0]

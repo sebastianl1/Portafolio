@@ -5,8 +5,8 @@
 | Capa        | Tecnología           |
 | ----------- | -------------------- |
 | Framework   | React 19             |
-| Lenguaje    | TypeScript 5.7       |
-| Bundler     | Vite 6               |
+| Lenguaje    | TypeScript 5.9       |
+| Bundler     | Vite 8               |
 | Despliegue  | GitHub Pages         |
 | Estilos     | CSS vanilla + variables |
 
@@ -127,6 +127,11 @@ portfolio/
 | Antigravity  | `antigravity` | https://sebastianl1.github.io/antigravity-termux/ | `projects/antigravity.jpg` |
 | OpenCode     | `opencode-termux` | https://sebastianl1.github.io/opencode-termux/ | `projects/opencode.jpg` |
 | Claude Code  | `claude-code-termux` | https://sebastianl1.github.io/claude-code-termux/ | `projects/claude.jpg` |
+| Freebuff     | `freebuff-termux` | https://sebastianl1.github.io/freebuff-termux/ | `projects/freebuff.jpg` |
+| Aura Lab     | `aura-lab`    | https://sebastianl1.github.io/aura_lab/ | `projects/aura.jpg` |
+| PhiStack     | `phistack`    | https://sebastianl1.github.io/phistack/ | `projects/phistack.jpg` |
+| Polymarket Edge Lab | `polymarket-edge-lab` | https://sebastianl1.github.io/Polymarket_bot/ | `projects/polymarket.jpg` |
+| Souphra      | `souphra`     | https://sebastianl1.github.io/souphra-releases/ | `projects/souphra.jpg` |
 
 ## SEO dinámico
 
@@ -229,4 +234,4 @@ git push origin main                   # el workflow Actions publica dist/ en Pa
 
 ---
 
-_Última actualización: Julio 2026 — Modo claro rediseñado (paleta cálida crema + teal), todas las referencias hardcodeadas de `#00f5d4` reemplazadas por `var(--*)` o `getComputedStyle()`, variables `--accent-rgb` y `--bg-gradient-*` agregadas_
+_Última actualización: Diciembre 2026 — Perfil actualizado a Ingeniero Químico (Universidad de América), 4 proyectos nuevos (Aura Lab, PhiStack, Polymarket Edge Lab, Souphra) con capturas reales, lint de `Projects.tsx` corregido, dependencias actualizadas y metadatos SEO/OG regenerados_
