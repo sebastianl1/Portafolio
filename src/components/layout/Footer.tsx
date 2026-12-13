@@ -87,6 +87,7 @@ export function Footer() {
   const quickLinks = [
     { labelKey: 'footer.inicio', href: '#hero' },
     { labelKey: 'nav.trayectoria', href: '#formation' },
+    { labelKey: 'nav.skills', href: '#skills' },
     { labelKey: 'nav.proyectos', href: '#projects' },
     { labelKey: 'nav.contacto', href: '#contact' },
   ]

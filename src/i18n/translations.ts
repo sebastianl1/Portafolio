@@ -6,6 +6,13 @@ const ui: Record<string, { en: string; es: string }> = {
   'nav.skills': { en: 'Skills', es: 'Habilidades' },
   'nav.proyectos': { en: 'Projects', es: 'Proyectos' },
   'nav.contacto': { en: 'Contact', es: 'Contacto' },
+  'nav.abrir-menu': { en: 'Open menu', es: 'Abrir menú' },
+  'nav.cerrar-menu': { en: 'Close menu', es: 'Cerrar menú' },
+  'nav.tema-oscuro': { en: 'Switch to dark theme', es: 'Cambiar a tema oscuro' },
+  'nav.tema-claro': { en: 'Switch to light theme', es: 'Cambiar a tema claro' },
+  'nav.idioma': { en: 'Change language', es: 'Cambiar idioma' },
+  'theme.claro': { en: 'Light', es: 'Claro' },
+  'theme.oscuro': { en: 'Dark', es: 'Oscuro' },
 
   /* Hero tags */
   'tag.programacion': { en: 'Programming', es: 'Programación' },
@@ -53,6 +60,8 @@ const ui: Record<string, { en: string; es: string }> = {
   'projects.proximamente-desc': { en: 'Projects will be added here as they are deployed.', es: 'Los proyectos se agregarán aquí a medida que se desplieguen.' },
   'projects.vista-previa': { en: 'Preview', es: 'Vista previa' },
   'projects.ver-proyecto': { en: 'View project', es: 'Ver proyecto' },
+  'projects.usuario': { en: 'user', es: 'usuario' },
+  'projects.contrasena': { en: 'password', es: 'contraseña' },
   'projects.anterior': { en: 'Previous', es: 'Anterior' },
   'projects.siguiente': { en: 'Next', es: 'Siguiente' },
   'projects.pagina': { en: 'Page', es: 'Página' },
@@ -60,6 +69,7 @@ const ui: Record<string, { en: string; es: string }> = {
   'projects.paginacion': { en: 'Projects pagination', es: 'Paginación de proyectos' },
 
   /* Modal */
+  'modal.cerrar': { en: 'Close', es: 'Cerrar' },
   'modal.no-disponible': { en: 'Preview not available', es: 'Vista previa no disponible' },
   'modal.no-disponible-desc': { en: 'The site may block embedding for security. You can open it directly.', es: 'El sitio puede bloquear la visualización por seguridad. Puedes abrirlo directamente.' },
   'modal.ver-github': { en: 'View on GitHub', es: 'Ver en GitHub' },
@@ -94,6 +104,16 @@ const ui: Record<string, { en: string; es: string }> = {
   'footer.redes': { en: 'Social', es: 'Redes' },
   'footer.inicio': { en: 'Home', es: 'Inicio' },
   'footer.hecho': { en: 'Made with', es: 'Hecho con' },
+
+  /* Accessibility */
+  'a11y.skip': { en: 'Skip to content', es: 'Saltar al contenido' },
+  'a11y.scroll-top': { en: 'Back to top', es: 'Volver arriba' },
+  'a11y.social-menu': { en: 'Social links', es: 'Redes sociales' },
+
+  /* Errors */
+  'error.title': { en: 'Something went wrong', es: 'Algo salió mal' },
+  'error.desc': { en: 'An unexpected error occurred. Please try reloading this section.', es: 'Ocurrió un error inesperado. Intenta recargar esta sección.' },
+  'error.reload': { en: 'Reload section', es: 'Recargar sección' },
 
   /* Work in Progress */
   'wip.projects-title': { en: 'More Projects Coming Soon', es: 'Más proyectos próximamente' },

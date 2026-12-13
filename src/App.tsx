@@ -1,3 +1,5 @@
+import { useLanguage } from './contexts/LanguageContext'
+import { t } from './i18n/translations'
 import { Navbar } from './components/layout/Navbar'
 import { Footer } from './components/layout/Footer'
 import { Hero } from './components/sections/Hero'
@@ -11,12 +13,17 @@ import { ScrollToTop } from './components/ScrollToTop'
 import { ErrorBoundary } from './components/ErrorBoundary'
 
 export default function App() {
+  const { language } = useLanguage()
+
   return (
     <>
+      <a href="#main" className="skip-link">
+        {t('a11y.skip', language)}
+      </a>
       <BackgroundCanvas />
       <div className="page-enter" style={{ position: 'relative', zIndex: 1 }}>
         <Navbar />
-        <main>
+        <main id="main" tabIndex={-1}>
           <ErrorBoundary><Hero /></ErrorBoundary>
           <div className="section-divider" />
           <ErrorBoundary><Formation /></ErrorBoundary>

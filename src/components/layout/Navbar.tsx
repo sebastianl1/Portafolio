@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from '../../contexts/LanguageContext'
 import { useTheme } from '../../contexts/ThemeContext'
 import { t } from '../../i18n/translations'
@@ -186,6 +186,7 @@ export function Navbar() {
   const [progress, setProgress] = useState(0)
   const [mobileOpen, setMobileOpen] = useState(false)
   const isMobile = useMediaQuery('(max-width: 768px)')
+  const hamburgerRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     const onScroll = () => {
@@ -228,6 +229,17 @@ export function Navbar() {
   }, [mobileOpen])
 
   useEffect(() => {
+    if (!mobileOpen) return
+    const onEscape = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setMobileOpen(false)
+      hamburgerRef.current?.focus()
+    }
+    document.addEventListener('keydown', onEscape)
+    return () => document.removeEventListener('keydown', onEscape)
+  }, [mobileOpen])
+
+  useEffect(() => {
     if (!mobileOpen || !isMobile) return
     const menu = document.getElementById('mobile-menu')
     if (!menu) return
@@ -258,6 +270,7 @@ export function Navbar() {
           key={link.href}
           href={link.href}
           onClick={() => setMobileOpen(false)}
+          aria-current={isActive ? 'location' : undefined}
           style={
             isMobileStyle
               ? {
@@ -304,9 +317,11 @@ export function Navbar() {
 
           {isMobile ? (
             <button
+              ref={hamburgerRef}
               onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+              aria-label={mobileOpen ? t('nav.cerrar-menu', language) : t('nav.abrir-menu', language)}
               aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
               style={s.hamburger}
               onMouseEnter={(e) => {
                 e.currentTarget.style.borderColor = 'var(--accent)'
@@ -348,7 +363,8 @@ export function Navbar() {
               <button
                 onClick={toggleTheme}
                 style={s.themeToggle}
-                aria-label="Toggle theme"
+                aria-label={theme === 'dark' ? t('nav.tema-claro', language) : t('nav.tema-oscuro', language)}
+                title={theme === 'dark' ? t('nav.tema-claro', language) : t('nav.tema-oscuro', language)}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.borderColor = 'var(--accent)'
                   e.currentTarget.style.color = 'var(--accent)'
@@ -363,6 +379,8 @@ export function Navbar() {
               <button
                 onClick={toggleLanguage}
                 style={s.langToggle}
+                aria-label={t('nav.idioma', language)}
+                title={t('nav.idioma', language)}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.borderColor = 'var(--accent)'
                   e.currentTarget.style.color = 'var(--accent)'
@@ -385,7 +403,7 @@ export function Navbar() {
           <button
             onClick={toggleTheme}
             style={s.mobileLangBtn}
-            aria-label="Toggle theme"
+            aria-label={theme === 'dark' ? t('nav.tema-claro', language) : t('nav.tema-oscuro', language)}
             onMouseEnter={(e) => {
               e.currentTarget.style.borderColor = 'var(--accent)'
               e.currentTarget.style.color = 'var(--accent)'
@@ -395,11 +413,12 @@ export function Navbar() {
               e.currentTarget.style.color = 'var(--text-muted)'
             }}
           >
-            {theme === 'dark' ? '☀ Light' : '☾ Dark'}
+            {theme === 'dark' ? `☀ ${t('theme.claro', language)}` : `☾ ${t('theme.oscuro', language)}`}
           </button>
           <button
             onClick={toggleLanguage}
             style={s.mobileLangBtn}
+            aria-label={t('nav.idioma', language)}
             onMouseEnter={(e) => {
               e.currentTarget.style.borderColor = 'var(--accent)'
               e.currentTarget.style.color = 'var(--accent)'

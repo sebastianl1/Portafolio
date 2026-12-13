@@ -12,6 +12,7 @@ const projectsData: Record<Language, Project[]> = {
       iframeUrl: 'https://sebastianl1.github.io/Spy_scada/',
       githubUrl: 'https://github.com/sebastianl1/SPY_SENA',
       thumbnail: 'projects/scada.jpg',
+      credentials: { user: 'grupo3', password: 'grupo3' },
     },
     {
       id: 'proccess-phi',
@@ -134,6 +135,7 @@ const projectsData: Record<Language, Project[]> = {
       iframeUrl: 'https://sebastianl1.github.io/Spy_scada/',
       githubUrl: 'https://github.com/sebastianl1/SPY_SENA',
       thumbnail: 'projects/scada.jpg',
+      credentials: { user: 'grupo3', password: 'grupo3' },
     },
     {
       id: 'proccess-phi',

@@ -208,7 +208,7 @@ export function SocialFloating() {
 
       <button
         onClick={() => setOpen(!open)}
-        aria-label={open ? 'Close social links' : 'Open social links'}
+        aria-label={t('a11y.social-menu', language)}
         aria-expanded={open}
         style={s.fab}
         onMouseEnter={(e) => {

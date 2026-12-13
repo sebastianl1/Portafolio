@@ -72,11 +72,31 @@ export function ShareButtons({ url, title }: Props) {
   ]
 
   const copy = async () => {
+    const fallbackCopy = () => {
+      const textarea = document.createElement('textarea')
+      textarea.value = url
+      textarea.setAttribute('readonly', '')
+      textarea.style.position = 'fixed'
+      textarea.style.opacity = '0'
+      document.body.appendChild(textarea)
+      textarea.select()
+      const ok = document.execCommand('copy')
+      document.body.removeChild(textarea)
+      return ok
+    }
+
+    let success = false
     try {
-      await navigator.clipboard.writeText(url)
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url)
+        success = true
+      }
     } catch {
       /* clipboard no disponible */
     }
+    if (!success) success = fallbackCopy()
+    if (!success) return
+
     setCopied(true)
     setTimeout(() => setCopied(false), 1800)
   }

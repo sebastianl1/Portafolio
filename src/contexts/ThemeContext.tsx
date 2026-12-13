@@ -20,9 +20,19 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(getInitialTheme)
 
   useEffect(() => {
-    document.documentElement.classList.toggle('light', theme === 'light')
-    document.documentElement.classList.toggle('dark', theme === 'dark')
-    localStorage.setItem(STORAGE_KEY, theme)
+    const root = document.documentElement
+    root.classList.toggle('light', theme === 'light')
+    root.classList.toggle('dark', theme === 'dark')
+    root.style.colorScheme = theme
+
+    const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+    themeColor?.setAttribute('content', theme === 'light' ? '#faf7f2' : '#0b0d12')
+
+    try {
+      localStorage.setItem(STORAGE_KEY, theme)
+    } catch {
+      /* localStorage no disponible */
+    }
   }, [theme])
 
   const toggleTheme = useCallback(() => {

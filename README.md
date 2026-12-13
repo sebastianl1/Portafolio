@@ -42,6 +42,7 @@ npm run dev        # servidor de desarrollo
 ```bash
 npm run build      # generate-seo -> tsc -b -> vite build (dist/)
 npm run lint       # eslint src/
+npm run typecheck  # tsc -b
 ```
 
 - **GitHub Actions**: el workflow `.github/workflows/deploy.yml` compila y publica

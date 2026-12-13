@@ -40,6 +40,10 @@ function getInitials(title: string): string {
     .toUpperCase()
 }
 
+function openExternal(url: string) {
+  window.open(url, '_blank', 'noopener,noreferrer')
+}
+
 const s: Record<string, React.CSSProperties> = {
   thumb: {
     width: '100%',
@@ -115,6 +119,24 @@ const s: Record<string, React.CSSProperties> = {
     WebkitBoxOrient: 'vertical',
     overflow: 'hidden',
   },
+  credentials: {
+    display: 'inline-flex',
+    flexWrap: 'wrap' as const,
+    alignItems: 'center',
+    gap: 5,
+    alignSelf: 'flex-start',
+    marginBottom: 8,
+    padding: '3px 8px',
+    borderRadius: 6,
+    border: '1px solid var(--border-accent)',
+    background: 'var(--accent-dim)',
+    color: 'var(--text-secondary)',
+    fontFamily: 'var(--font-mono)',
+    fontSize: '0.66rem',
+    lineHeight: 1.5,
+    maxWidth: '100%',
+    wordBreak: 'break-word' as const,
+  },
 }
 
 export function ProjectCard({ project, onPreview, index }: Props) {
@@ -123,6 +145,14 @@ export function ProjectCard({ project, onPreview, index }: Props) {
   const [accent, bg] = palette[hashId(project.id) % palette.length]
   const ref = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
+
+  const openPreview = () => {
+    if (project.iframeUrl.startsWith('https://github.com/')) {
+      openExternal(project.iframeUrl)
+    } else {
+      onPreview(project)
+    }
+  }
 
   useEffect(() => {
     const el = ref.current
@@ -157,6 +187,7 @@ export function ProjectCard({ project, onPreview, index }: Props) {
           'opacity 0.5s ease, transform 0.12s ease-out, box-shadow 0.3s ease'
       }}
       onMouseMove={(e) => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
         const r = e.currentTarget.getBoundingClientRect()
         const px = (e.clientX - r.left) / r.width - 0.5
         const py = (e.clientY - r.top) / r.height - 0.5
@@ -171,12 +202,15 @@ export function ProjectCard({ project, onPreview, index }: Props) {
     >
       <Card style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
         <div
+          role="button"
+          tabIndex={0}
+          aria-label={`${project.title} — ${t('projects.vista-previa', language)}`}
           style={isMobile ? s.thumbMobile : s.thumb}
-          onClick={() => {
-            if (project.iframeUrl.startsWith('https://github.com/')) {
-              window.open(project.iframeUrl, '_blank')
-            } else {
-              onPreview(project)
+          onClick={openPreview}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault()
+              openPreview()
             }
           }}
           onMouseEnter={(e) => {
@@ -222,11 +256,20 @@ export function ProjectCard({ project, onPreview, index }: Props) {
 
         <h3 style={isMobile ? s.titleMobile : s.title}>{project.title}</h3>
 
-        <p style={s.desc}>
-          {project.description.length > 80
-            ? project.description.slice(0, 80) + '...'
-            : project.description}
-        </p>
+        {project.credentials && (
+          <p style={s.credentials}>
+            <span aria-hidden="true">🔑</span>
+            <span>
+              {t('projects.usuario', language)}:{' '}
+              <strong style={{ color: 'var(--accent)' }}>{project.credentials.user}</strong>
+              {' · '}
+              {t('projects.contrasena', language)}:{' '}
+              <strong style={{ color: 'var(--accent)' }}>{project.credentials.password}</strong>
+            </span>
+          </p>
+        )}
+
+        <p style={s.desc}>{project.description}</p>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginBottom: 10 }}>
           {project.tags.map((tag) => (
@@ -236,7 +279,7 @@ export function ProjectCard({ project, onPreview, index }: Props) {
 
         <Button
           variant="primary"
-          onClick={() => window.open(project.iframeUrl, '_blank')}
+          onClick={() => openExternal(project.iframeUrl)}
           style={{ width: '100%', marginTop: 'auto' }}
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { useLanguage } from '../contexts/LanguageContext'
+import { t } from '../i18n/translations'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 
 const BOTTOM_OFFSET = 150
@@ -45,6 +47,7 @@ const s: Record<string, React.CSSProperties> = {
 }
 
 export function ScrollToTop() {
+  const { language } = useLanguage()
   const [visible, setVisible] = useState(false)
   const [nearBottom, setNearBottom] = useState(false)
   const isMobile = useMediaQuery('(max-width: 768px)')
@@ -62,7 +65,8 @@ export function ScrollToTop() {
   }, [])
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
   }
 
   const show = visible && !nearBottom
@@ -70,7 +74,7 @@ export function ScrollToTop() {
   return (
     <button
       onClick={scrollToTop}
-      aria-label="Scroll to top"
+      aria-label={t('a11y.scroll-top', language)}
       style={{
         ...(isMobile ? s.btnMobile : s.btn),
         opacity: show ? 1 : 0,

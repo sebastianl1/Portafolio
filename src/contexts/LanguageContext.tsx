@@ -1,6 +1,18 @@
-import { createContext, useContext, useState, useCallback, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useState, useCallback, type ReactNode } from 'react'
 
 export type Language = 'en' | 'es'
+
+const STORAGE_KEY = 'portfolio-language'
+
+function getInitialLanguage(): Language {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY)
+    if (saved === 'en' || saved === 'es') return saved
+  } catch {
+    /* localStorage no disponible */
+  }
+  return 'es'
+}
 
 interface LanguageContextType {
   language: Language
@@ -11,7 +23,16 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | null>(null)
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>('es')
+  const [language, setLanguage] = useState<Language>(getInitialLanguage)
+
+  useEffect(() => {
+    document.documentElement.lang = language
+    try {
+      localStorage.setItem(STORAGE_KEY, language)
+    } catch {
+      /* localStorage no disponible */
+    }
+  }, [language])
 
   const toggleLanguage = useCallback(() => {
     setLanguage((prev) => (prev === 'en' ? 'es' : 'en'))

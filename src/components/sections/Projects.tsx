@@ -129,7 +129,7 @@ export function Projects() {
   const totalPages = Math.max(1, Math.ceil(projects.length / pageSize))
   const [page, setPage] = useState(0)
   const touchStartX = useRef<number | null>(null)
-  const sectionRef = useRef<HTMLElement>(null)
+  const sectionRef = useRef<HTMLDivElement>(null)
 
   // Página derivada: se mantiene dentro de rango aunque cambie pageSize o idioma.
   const safePage = page % totalPages
@@ -138,10 +138,14 @@ export function Projects() {
 
   const next = useCallback(() => setPage((p) => (p + 1) % totalPages), [totalPages])
   const prev = useCallback(() => setPage((p) => (p - 1 + totalPages) % totalPages), [totalPages])
+  const closePreview = useCallback(() => setPreview(null), [])
 
-  // Keyboard navigation when section is focused or preview closed
+  // Keyboard navigation: only while the carousel itself has focus, so global
+  // arrow/Home/End keys (page scrolling) are not hijacked.
   useEffect(() => {
     if (!showNav) return
+    const el = sectionRef.current
+    if (!el) return
     const handler = (e: KeyboardEvent) => {
       if (preview) return
       if (e.key === 'ArrowRight') {
@@ -158,13 +162,8 @@ export function Projects() {
         setPage(totalPages - 1)
       }
     }
-    const el = sectionRef.current
-    if (el) el.addEventListener('keydown', handler)
-    window.addEventListener('keydown', handler)
-    return () => {
-      if (el) el.removeEventListener('keydown', handler)
-      window.removeEventListener('keydown', handler)
-    }
+    el.addEventListener('keydown', handler)
+    return () => el.removeEventListener('keydown', handler)
   }, [showNav, preview, totalPages, next, prev])
 
   const onTouchStart = (e: React.TouchEvent) => {
@@ -185,7 +184,7 @@ export function Projects() {
   return (
     <Section id="projects" title={t('section.proyectos', language)}>
       <div
-        ref={sectionRef as unknown as React.RefObject<HTMLDivElement>}
+        ref={sectionRef}
         tabIndex={showNav ? 0 : -1}
         aria-roledescription="carousel"
         aria-label={t('section.proyectos', language)}
@@ -285,25 +284,24 @@ export function Projects() {
             </div>
 
             {showNav && (
-              <div style={s.dots} role="tablist" aria-label={t('projects.paginacion', language)}>
+              <div style={s.dots} role="group" aria-label={t('projects.paginacion', language)}>
                 {Array.from({ length: totalPages }).map((_, i) => (
                   <button
                     key={i}
                     type="button"
-                    role="tab"
-                    aria-selected={i === safePage}
+                    aria-current={i === safePage ? 'true' : undefined}
                     aria-label={`${t('projects.pagina', language)} ${i + 1} ${t('projects.de', language)} ${totalPages}`}
                     onClick={() => setPage(i)}
                     style={i === safePage ? { ...s.dot, ...s.dotActive } : s.dot}
                   />
                 ))}
-                <span style={s.counter}>
+                <span style={s.counter} aria-live="polite">
                   {safePage + 1} / {totalPages}
                 </span>
               </div>
             )}
 
-            {preview && <ProjectModal project={preview} onClose={() => setPreview(null)} />}
+            {preview && <ProjectModal project={preview} onClose={closePreview} />}
           </>
         ) : null}
       </div>

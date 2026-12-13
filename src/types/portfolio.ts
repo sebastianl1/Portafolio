@@ -6,6 +6,10 @@ export interface Project {
   iframeUrl: string
   githubUrl?: string
   thumbnail?: string
+  credentials?: {
+    user: string
+    password: string
+  }
 }
 
 export interface KnowledgeArea {

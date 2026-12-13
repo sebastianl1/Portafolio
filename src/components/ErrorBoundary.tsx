@@ -1,4 +1,5 @@
 import { Component, type ReactNode } from 'react'
+import { t } from '../i18n/translations'
 
 interface Props {
   children: ReactNode
@@ -25,6 +26,7 @@ export class ErrorBoundary extends Component<Props, State> {
 
   render() {
     if (this.state.hasError) {
+      const lang = document.documentElement.lang === 'en' ? 'en' : 'es'
       return (
         this.props.fallback ?? (
           <div
@@ -45,7 +47,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 marginBottom: 8,
               }}
             >
-              Something went wrong
+              {t('error.title', lang)}
             </h3>
             <p
               style={{
@@ -55,7 +57,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 marginBottom: 20,
               }}
             >
-              An unexpected error occurred. Please try reloading this section.
+              {t('error.desc', lang)}
             </p>
             <button
               onClick={this.handleReload}
@@ -77,7 +79,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 e.currentTarget.style.boxShadow = 'none'
               }}
             >
-              Reload section
+              {t('error.reload', lang)}
             </button>
           </div>
         )

@@ -1,6 +1,7 @@
 import { useLanguage } from '../../contexts/LanguageContext'
 import { t } from '../../i18n/translations'
 import { getKnowledgeAreas } from '../../data/skills'
+import type { KnowledgeArea } from '../../types/portfolio'
 import { Section } from '../layout/Section'
 import { useScrollReveal } from '../../hooks/useScrollReveal'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
@@ -65,7 +66,7 @@ const s: Record<string, React.CSSProperties> = {
     fontSize: '0.68rem',
     fontFamily: 'var(--font-mono)',
     color: 'var(--text-muted)',
-    background: 'var(--bg-subtle)',
+    background: 'var(--bg-tertiary)',
     border: '1px solid var(--border)',
     padding: '3px 7px',
     borderRadius: 999,
@@ -73,7 +74,7 @@ const s: Record<string, React.CSSProperties> = {
   },
 }
 
-function SkillCard({ area, index }: { area: { id: string; title: string; description: string; icon: string; subtopics: string[] }; index: number }) {
+function SkillCard({ area, index }: { area: KnowledgeArea; index: number }) {
   const { ref, visible } = useScrollReveal()
 
   return (

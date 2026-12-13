@@ -46,7 +46,7 @@ portfolio/
 - **Nombres de archivos**: PascalCase para componentes, camelCase para hooks/data.
 - **Fuentes**: Inter (sans), JetBrains Mono (mono), Playfair Display (display) — vía Google Fonts en `index.html`.
 - **Estilos inline**: Todos los componentes usan objetos `const s: Record<string, React.CSSProperties>` fuera del componente.
-- **Idiomas**: Inglés por defecto, toggle EN/ES en navbar vía `LanguageContext` + `translations.ts` con función `t(key, lang)`.
+- **Idiomas**: Español por defecto, toggle EN/ES en navbar vía `LanguageContext` + `translations.ts` con función `t(key, lang)`. La elección se guarda en `localStorage` (`portfolio-language`) y se sincroniza con `<html lang>`.
 - **i18n en datos**: `profile.ts`, `projects.ts`, `skills.ts` exportan getters `getProfile(lang)`, `getProjects(lang)`, `getKnowledgeAreas(lang)` que devuelven data bilingüe.
 - **Thumbnail path**: En `projects.ts` poner `thumbnail: 'projects/<id>.png'` (sin `/` inicial). El componente usa `import.meta.env.BASE_URL` para resolver la ruta.
 
@@ -138,7 +138,8 @@ portfolio/
 - `scripts/generate-seo.mjs` (se ejecuta antes de cada `npm run build`) parsea
   `src/data/projects.ts` y genera:
   - JSON-LD **ItemList** en `index.html` (marcador `<!-- PROJECTS_JSONLD -->`).
-  - `public/sitemap.xml` (raíz + proyectos).
+  - `public/sitemap.xml` (raíz + proyectos del mismo host; se excluyen los
+    desplegados en otros dominios porque el protocolo de sitemaps no lo permite).
   - `public/llms.txt` (lista completa de proyectos).
 - Si añades un proyecto a `projects.ts`, el SEO se regenera solo en el build.
 
@@ -146,7 +147,22 @@ portfolio/
 
 - **Siempre oscuro al cargar**: `ThemeContext.getInitialTheme()` devuelve `'dark'`
   (ignora `localStorage` y `prefers-color-scheme`). El toggle claro/oscuro sigue
-  funcionando durante la sesión.
+  funcionando durante la sesión. El `meta[name="theme-color"]` y
+  `color-scheme` se actualizan con el tema.
+
+## Accesibilidad y rendimiento
+
+- **Skip link** («Saltar al contenido») en `App.tsx`, visible solo con teclado.
+- **Teclado**: cards de formación y certificados, thumbnails de proyectos y el
+  modal son operables con Enter/Espacio; `Escape` cierra modal y menú móvil.
+- **Modal**: bloquea el scroll del body, atrapa el foco y lo devuelve al
+  elemento que lo abrió.
+- **Carrusel de proyectos**: las flechas/Home/End solo responden cuando el
+  carrusel tiene el foco, sin secuestrar el scroll global.
+- **`prefers-reduced-motion`**: desactiva animaciones, tilt 3D y scroll suave.
+- **Canvas**: escala por `devicePixelRatio` (nítido en pantallas HiDPI) y pausa
+  la animación cuando la pestaña está oculta.
+- Los enlaces externos abiertos con `window.open` usan `noopener,noreferrer`.
 
 ## Deploy
 
@@ -214,6 +230,7 @@ Los colores del tema claro se rediseñaron para ser cohesivos:
 npm start                              # Desarrollo local
 npm run build                          # generate-seo -> tsc -b -> vite build
 npm run lint                           # eslint src/
+npm run typecheck                      # tsc -b (sin emitir)
 npm run deploy                         # Fallback: publicar dist/ a gh-pages
 ```
 
@@ -226,12 +243,12 @@ git push origin main                   # el workflow Actions publica dist/ en Pa
 
 ## Próximos pasos
 
-1. Completar `src/data/profile.ts` — agregar WhatsApp (`social.whatsapp`) y email reales
-2. Llenar `src/data/courses.ts` con más certificados reales (guardar PDFs en `public/certificates/`)
-3. Cuando el usuario provea los pensums, editar `description` y `competencies` de los técnicos en `profile.ts`
-4. Agregar más proyectos a `src/data/projects.ts` al desplegarlos
+1. Llenar `src/data/courses.ts` con más certificados reales (guardar PDFs en `public/certificates/`)
+2. Cuando el usuario provea los pensums, editar `description` y `competencies` de los técnicos en `profile.ts`
+3. Agregar más proyectos a `src/data/projects.ts` al desplegarlos
+4. Considerar un tema claro con mayor contraste de texto (el acento `#00a884` sobre blanco no alcanza WCAG AA para texto pequeño)
 5. Ejecutar `npm run build && npm run deploy` después de cada cambio
 
 ---
 
-_Última actualización: Diciembre 2026 — Perfil actualizado a Ingeniero Químico (Universidad de América), 4 proyectos nuevos (Aura Lab, PhiStack, Polymarket Edge Lab, Souphra) con capturas reales, lint de `Projects.tsx` corregido, dependencias actualizadas y metadatos SEO/OG regenerados_
+_Última actualización: Diciembre 2026 — Mejoras de accesibilidad (skip link, teclado, foco del modal, Escape), persistencia de idioma con `<html lang>`, carrusel sin secuestro de teclado, canvas HiDPI con pausa en pestaña oculta, sitemap sin dominios externos, CI de lint/typecheck/build y corrección de `--bg-subtle` en Skills_

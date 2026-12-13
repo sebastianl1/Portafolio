@@ -35,15 +35,18 @@ const s: Record<string, React.CSSProperties> = {
 
 export function Section({ id, title, children }: Props) {
   const { ref, visible } = useScrollReveal()
+  const headingId = `${id}-title`
 
   return (
     <section
       id={id}
       ref={ref}
+      aria-labelledby={title ? headingId : undefined}
       style={s.section}
     >
       {title && (
         <h2
+          id={headingId}
           className={`title-curtain ${visible ? 'visible' : ''}`}
           style={s.heading}
         >

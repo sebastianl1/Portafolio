@@ -76,8 +76,12 @@ if (hasRange) {
 }
 
 // ── 3. Sitemap ──
+// El protocolo de sitemaps solo admite URLs del mismo host que el sitemap,
+// así que se excluyen los proyectos desplegados en otros dominios.
+const origin = new URL(BASE).origin
 const urls = [BASE + '/']
 for (const p of projects) {
+  if (new URL(p.url).origin !== origin) continue
   if (!urls.includes(p.url)) urls.push(p.url)
 }
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>

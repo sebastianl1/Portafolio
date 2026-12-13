@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useMediaQuery } from '../hooks/useMediaQuery'
+import { useTheme } from '../contexts/ThemeContext'
 
 const formulas = [
   // Matemáticas
@@ -44,6 +45,7 @@ interface Particle {
 export function BackgroundCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const isMobile = useMediaQuery('(max-width: 768px)')
+  const { theme } = useTheme()
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -54,12 +56,19 @@ export function BackgroundCanvas() {
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    let animId: number
+    let animId: number | undefined
     let particles: Particle[] = []
+    const viewport = { w: 0, h: 0 }
 
     const resize = () => {
-      canvas.width = window.innerWidth
-      canvas.height = window.innerHeight
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      viewport.w = window.innerWidth
+      viewport.h = window.innerHeight
+      canvas.width = Math.floor(viewport.w * dpr)
+      canvas.height = Math.floor(viewport.h * dpr)
+      canvas.style.width = `${viewport.w}px`
+      canvas.style.height = `${viewport.h}px`
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     }
     resize()
     window.addEventListener('resize', resize)
@@ -69,14 +78,14 @@ export function BackgroundCanvas() {
     const neutral = style.getPropertyValue('--accent-neutral').trim() || '#c8c8d4'
 
     const count = isMobile
-      ? Math.min(16, Math.floor(window.innerWidth / 45))
-      : Math.min(48, Math.floor(window.innerWidth / 32))
+      ? Math.min(16, Math.floor(viewport.w / 45))
+      : Math.min(48, Math.floor(viewport.w / 32))
 
     particles = Array.from({ length: count }, (_, i) => {
       const large = !isMobile && i % 7 === 0
       return {
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height * 1.5 - canvas.height * 0.25,
+        x: Math.random() * viewport.w,
+        y: Math.random() * viewport.h * 1.5 - viewport.h * 0.25,
         text: formulas[Math.floor(Math.random() * formulas.length)],
         size: large
           ? 22 + Math.random() * 10
@@ -99,7 +108,7 @@ export function BackgroundCanvas() {
     const time = { value: 0 }
 
     const step = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      ctx.clearRect(0, 0, viewport.w, viewport.h)
       time.value += reduceMotion ? 0 : 0.005
 
       for (const p of particles) {
@@ -107,8 +116,8 @@ export function BackgroundCanvas() {
           p.y -= p.speed
           p.x += Math.sin(time.value + p.phase) * p.drift
           if (p.y + 20 < 0) {
-            p.y = canvas.height + 20
-            p.x = Math.random() * canvas.width
+            p.y = viewport.h + 20
+            p.x = Math.random() * viewport.w
             p.text = formulas[Math.floor(Math.random() * formulas.length)]
           }
         }
@@ -121,17 +130,33 @@ export function BackgroundCanvas() {
       }
 
       ctx.globalAlpha = 1
-      if (reduceMotion) return
+      if (!reduceMotion) animId = requestAnimationFrame(step)
+    }
+
+    const start = () => {
+      if (reduceMotion || document.hidden || animId !== undefined) return
       animId = requestAnimationFrame(step)
+    }
+    const stop = () => {
+      if (animId === undefined) return
+      cancelAnimationFrame(animId)
+      animId = undefined
+    }
+    const onVisibility = () => {
+      if (document.hidden) stop()
+      else start()
     }
 
     step()
+    start()
+    document.addEventListener('visibilitychange', onVisibility)
 
     return () => {
-      cancelAnimationFrame(animId)
+      stop()
+      document.removeEventListener('visibilitychange', onVisibility)
       window.removeEventListener('resize', resize)
     }
-  }, [isMobile])
+  }, [isMobile, theme])
 
   return (
     <canvas
@@ -139,6 +164,8 @@ export function BackgroundCanvas() {
       style={{
         position: 'fixed',
         inset: 0,
+        width: '100%',
+        height: '100%',
         zIndex: 0,
         pointerEvents: 'none',
       }}

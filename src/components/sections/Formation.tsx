@@ -334,6 +334,8 @@ function FormationCard({ item, index }: { item: FormationItem; index: number }) 
     item.knowledgeAreaIds.includes(a.id),
   )
   const isIndependent = item.type === 'independent'
+  const bodyId = `formation-body-${item.id}`
+  const toggle = () => setIsOpen((open) => !open)
 
   const dotStyle = isIndependent
     ? (isMobile ? s.timelineDotIndependentMobile : s.timelineDotIndependent)
@@ -347,8 +349,18 @@ function FormationCard({ item, index }: { item: FormationItem; index: number }) 
     >
       <div className="dot-pulse" style={dotStyle} />
       <div
+        role="button"
+        tabIndex={0}
+        aria-expanded={isOpen}
+        aria-controls={bodyId}
         style={s.card}
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={toggle}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            toggle()
+          }
+        }}
         onMouseEnter={(e) => {
           if (!isOpen) {
             e.currentTarget.style.borderColor = 'var(--border-accent)'
@@ -376,6 +388,8 @@ function FormationCard({ item, index }: { item: FormationItem; index: number }) 
           </span>
         </div>
         <div
+          id={bodyId}
+          aria-hidden={!isOpen}
           style={{
             display: 'grid',
             gridTemplateRows: isOpen ? '1fr' : '0fr',
@@ -417,17 +431,26 @@ function CertCard({ course }: { course: Course }) {
 
   const openPdf = () => {
     if (course.certificateUrl) {
-      window.open(import.meta.env.BASE_URL + course.certificateUrl, '_blank')
+      window.open(import.meta.env.BASE_URL + course.certificateUrl, '_blank', 'noopener,noreferrer')
     }
   }
 
   return (
     <div
+      role="link"
+      tabIndex={0}
+      aria-label={`${course.title} — ${t('cert.ver-pdf', language)}`}
       style={{
         ...(isMobile ? s.certCardMobile : s.certCard),
         borderLeft: `3px solid ${catColor}`,
       }}
       onClick={openPdf}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          openPdf()
+        }
+      }}
       onMouseEnter={(e) => {
         e.currentTarget.style.borderColor = catColor
         e.currentTarget.style.borderLeftColor = catColor
@@ -452,13 +475,12 @@ function CertCard({ course }: { course: Course }) {
         <div style={s.certInst}>{course.institution}</div>
       </div>
       {course.certificateUrl && (
-        <button
-          onClick={(e) => {
-            e.stopPropagation()
-            openPdf()
-          }}
+        <span
+          aria-hidden="true"
           style={{
             ...(isMobile ? s.pdfBtnMobile : s.pdfBtn),
+            display: 'inline-block',
+            textAlign: 'center',
             borderColor: catColor,
             color: catColor,
           }}
@@ -472,7 +494,7 @@ function CertCard({ course }: { course: Course }) {
           }}
         >
           {t('cert.ver-pdf', language)}
-        </button>
+        </span>
       )}
     </div>
   )
@@ -553,6 +575,7 @@ export function Formation() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder={t('cert.search', language)}
+                aria-label={t('cert.search', language)}
                 style={s.searchInput}
                 onFocus={(e) => {
                   e.currentTarget.style.borderColor = 'var(--accent)'
@@ -568,6 +591,7 @@ export function Formation() {
             <div style={s.filterRow}>
               <button
                 onClick={() => setFilterCat('all')}
+                aria-pressed={filterCat === 'all'}
                 style={{
                   ...s.filterPill,
                   ...(filterCat === 'all' ? s.filterPillActive : {}),
@@ -582,6 +606,7 @@ export function Formation() {
                   <button
                     key={key}
                     onClick={() => setFilterCat(key)}
+                    aria-pressed={filterCat === key}
                     style={{
                       ...s.filterPill,
                       ...(filterCat === key ? s.filterPillActive : {}),
