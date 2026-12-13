@@ -120,22 +120,28 @@ const s: Record<string, React.CSSProperties> = {
     overflow: 'hidden',
   },
   credentials: {
-    display: 'inline-flex',
-    flexWrap: 'wrap' as const,
-    alignItems: 'center',
-    gap: 5,
+    display: 'flex',
+    flexDirection: 'column' as const,
+    alignItems: 'flex-start',
+    gap: 2,
     alignSelf: 'flex-start',
     marginBottom: 8,
-    padding: '3px 8px',
+    padding: '5px 9px',
     borderRadius: 6,
     border: '1px solid var(--border-accent)',
     background: 'var(--accent-dim)',
     color: 'var(--text-secondary)',
     fontFamily: 'var(--font-mono)',
     fontSize: '0.66rem',
-    lineHeight: 1.5,
+    lineHeight: 1.45,
     maxWidth: '100%',
     wordBreak: 'break-word' as const,
+  },
+  credentialLine: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 4,
+    whiteSpace: 'nowrap' as const,
   },
 }
 
@@ -257,16 +263,17 @@ export function ProjectCard({ project, onPreview, index }: Props) {
         <h3 style={isMobile ? s.titleMobile : s.title}>{project.title}</h3>
 
         {project.credentials && (
-          <p style={s.credentials}>
-            <span aria-hidden="true">🔑</span>
-            <span>
+          <div style={s.credentials}>
+            <span style={s.credentialLine}>
+              <span aria-hidden="true">🔑</span>
               {t('projects.usuario', language)}:{' '}
               <strong style={{ color: 'var(--accent)' }}>{project.credentials.user}</strong>
-              {' · '}
+            </span>
+            <span style={s.credentialLine}>
               {t('projects.contrasena', language)}:{' '}
               <strong style={{ color: 'var(--accent)' }}>{project.credentials.password}</strong>
             </span>
-          </p>
+          </div>
         )}
 
         <p style={s.desc}>{project.description}</p>
